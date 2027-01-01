@@ -1,0 +1,5 @@
+# One file per line: "<label> = <path>", or only a path (the label is then file-1, file-2...).
+# The labels are shown in the report, the paths are not. The real list is manifest.local.txt, which is not committed.
+
+recording-1 = /path/to/recording_1.mcap
+recording-2 = /path/to/recording_2.mcap

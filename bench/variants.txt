@@ -1,0 +1,6 @@
+b100k-r0 --run-bytes 0 --zstd-level {orig}
+b100k-r8 --run-bytes 8388608 --zstd-level {orig}
+b50k-r0 --run-bytes 0 --batch-bytes 50000 --zstd-level {orig}
+b400k-r0 --run-bytes 0 --batch-bytes 400000 --zstd-level {orig}
+b100k-r0-z1 --run-bytes 0 --zstd-level 1
+w2-r0 --run-bytes 0 --window-secs 2 --batch-bytes 4194304 --zstd-level {orig}

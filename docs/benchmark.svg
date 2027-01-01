@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" width="760" height="512" role="img" aria-labelledby="t d">
+<title id="t">Measured effect of mcap-repack on reading</title>
+<desc id="d">Ratios measured on our own recordings. A read of one small topic is 17 times faster on repacked files. A reader that fetches byte ranges needs 13 times less data and 10 times fewer range requests to read the small topics of one repacked file. A full read in time order of a repacked file, with the reader of github.com/facontidavide/mcap, takes 1.12 times the time of the original in one thread and 0.96 times with parallel decompression: the mean of recordings that already used zstd, warm cache.</desc>
+<style>
+    .bg{fill:#ffffff} .t1{fill:#191919} .t2{fill:#666666} .line{stroke:#d0d0d0} .chunk{fill:#f3f3f3;stroke:#c4c4c4}
+    .c1{fill:#257de0} .c2{fill:#f47230} .c3{fill:#00b894} .base{fill:#a8a8a8} .read{fill:#191919}
+    text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .h{font-size:15px;font-weight:600} .s{font-size:12.5px} .v{font-size:13px;font-weight:600}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919} .t1{fill:#efefef} .t2{fill:#9c9c9c} .line{stroke:#444444} .chunk{fill:#262626;stroke:#555555}
+      .c1{fill:#338ced} .c2{fill:#e76624} .c3{fill:#00a888} .base{fill:#7a7a7a} .read{fill:#efefef}
+    }
+    .ref{stroke-dasharray:3 3;stroke:#888888}
+  </style>
+<rect class="bg" width="760" height="512" rx="8"/>
+<text class="h t1" x="24" y="30">Read one small topic</text><text class="s t2" x="24" y="48">Time to read one small topic from a set of recordings. Local disk, cold cache. Shorter is better.</text>
+<text class="s t1" x="166" y="73" text-anchor="end">original</text>
+<rect class="base" x="176" y="60" width="400.0" height="18" rx="3"/>
+<text class="v t1" x="584.0" y="73.5">1×</text>
+<text class="s t1" x="166" y="97" text-anchor="end">repacked</text>
+<rect class="c1" x="176" y="84" width="24.0" height="18" rx="3"/>
+<text class="v t1" x="208.0" y="97.5">17× faster</text>
+<line class="line" x1="176" y1="56" x2="176" y2="106" stroke-width="1"/>
+<text class="h t1" x="24" y="138">Data fetched to read the small topics</text><text class="s t2" x="24" y="156">Bytes that a reader of byte ranges fetches for all the small topics of one recording. Shorter is better.</text>
+<text class="s t1" x="166" y="181" text-anchor="end">original</text>
+<rect class="base" x="176" y="168" width="400.0" height="18" rx="3"/>
+<text class="v t1" x="584.0" y="181.5">the whole file</text>
+<text class="s t1" x="166" y="205" text-anchor="end">repacked</text>
+<rect class="c1" x="176" y="192" width="30.0" height="18" rx="3"/>
+<text class="v t1" x="214.0" y="205.5">13× less</text>
+<line class="line" x1="176" y1="164" x2="176" y2="214" stroke-width="1"/>
+<text class="h t1" x="24" y="246">Range requests for the same read</text><text class="s t2" x="24" y="264">Same recording and reader. Shorter is better.</text>
+<text class="s t1" x="166" y="289" text-anchor="end">original</text>
+<rect class="base" x="176" y="276" width="400.0" height="18" rx="3"/>
+<text class="v t1" x="584.0" y="289.5">1×</text>
+<text class="s t1" x="166" y="313" text-anchor="end">repacked</text>
+<rect class="c1" x="176" y="300" width="39.7" height="18" rx="3"/>
+<text class="v t1" x="223.7" y="313.5">10× fewer</text>
+<line class="line" x1="176" y1="272" x2="176" y2="322" stroke-width="1"/>
+<text class="h t1" x="24" y="354">The cost: read everything in time order</text>
+<text class="s t2" x="24" y="372">Repacked time divided by original time. Mean of recordings that already used zstd, warm cache.</text>
+<text class="s t1" x="166" y="397" text-anchor="end">one thread</text>
+<rect class="c1" x="176" y="384" width="344.6" height="18" rx="3"/>
+<text class="v t1" x="528.6" y="397.5">1.12×</text>
+<text class="s t1" x="166" y="421" text-anchor="end">parallel</text>
+<rect class="c1" x="176" y="408" width="295.4" height="18" rx="3"/>
+<text class="v t1" x="491.7" y="421.5">0.96×</text>
+<line class="line" x1="176" y1="380" x2="176" y2="430" stroke-width="1"/>
+<line class="ref" x1="483.7" y1="380" x2="483.7" y2="434" stroke-width="1.5"/>
+<text class="s t2" x="483.7" y="448" text-anchor="middle">1.0 = the original file</text>
+<text class="s t2" x="24" y="478">The cost was measured with the reader of github.com/facontidavide/mcap.</text>
+<text class="s t2" x="24" y="496">All the ratios depend on the recording: measure on your own files.</text>
+</svg>

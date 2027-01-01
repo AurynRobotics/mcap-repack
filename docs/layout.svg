@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d">
+<title id="t">What mcap-repack does to the chunks of an MCAP file</title>
+<desc id="d">Before: five chunks in recording order, each with messages of /imu, /odom and /camera. A reader of /imu needs all five. After: each large /camera message is alone in its chunk, written as it arrives; then comes a run with one chunk of /imu and one chunk of /odom side by side. A reader of /imu needs only the /imu chunk. In a long recording the pattern repeats.</desc>
+<style>
+    .bg{fill:#ffffff} .t1{fill:#191919} .t2{fill:#666666} .line{stroke:#d0d0d0} .chunk{fill:#f3f3f3;stroke:#c4c4c4}
+    .c1{fill:#257de0} .c2{fill:#f47230} .c3{fill:#00b894} .base{fill:#a8a8a8} .read{fill:#191919}
+    text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .h{font-size:15px;font-weight:600} .s{font-size:12.5px} .v{font-size:13px;font-weight:600}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919} .t1{fill:#efefef} .t2{fill:#9c9c9c} .line{stroke:#444444} .chunk{fill:#262626;stroke:#555555}
+      .c1{fill:#338ced} .c2{fill:#e76624} .c3{fill:#00a888} .base{fill:#7a7a7a} .read{fill:#efefef}
+    }
+  </style>
+<rect class="bg" width="760" height="430" rx="8"/>
+<rect class="c1" x="24" y="20" width="12" height="12" rx="2"/><text class="s t1" x="42" y="30.5">/imu (small messages)</text>
+<rect class="c3" x="229" y="20" width="12" height="12" rx="2"/><text class="s t1" x="247" y="30.5">/odom (small messages)</text>
+<rect class="c2" x="434" y="20" width="12" height="12" rx="2"/><text class="s t1" x="452" y="30.5">/camera (large messages)</text>
+<text class="h t1" x="24" y="68">Before: chunks in recording order, all topics mixed</text>
+<rect class="chunk" x="24" y="92" width="120" height="44" rx="4"/>
+<rect class="c1" x="29" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="41" y="97" width="10" height="34" rx="2"/>
+<rect class="c2" x="53" y="97" width="50" height="34" rx="2"/>
+<rect class="c1" x="105" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="117" y="97" width="10" height="34" rx="2"/>
+<rect class="c1" x="129" y="97" width="10" height="34" rx="2"/>
+<rect class="read" x="24" y="142" width="120" height="3" rx="1.5"/>
+<rect class="chunk" x="150" y="92" width="120" height="44" rx="4"/>
+<rect class="c1" x="155" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="167" y="97" width="10" height="34" rx="2"/>
+<rect class="c2" x="179" y="97" width="50" height="34" rx="2"/>
+<rect class="c1" x="231" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="243" y="97" width="10" height="34" rx="2"/>
+<rect class="c1" x="255" y="97" width="10" height="34" rx="2"/>
+<rect class="read" x="150" y="142" width="120" height="3" rx="1.5"/>
+<rect class="chunk" x="276" y="92" width="120" height="44" rx="4"/>
+<rect class="c1" x="281" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="293" y="97" width="10" height="34" rx="2"/>
+<rect class="c2" x="305" y="97" width="50" height="34" rx="2"/>
+<rect class="c1" x="357" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="369" y="97" width="10" height="34" rx="2"/>
+<rect class="c1" x="381" y="97" width="10" height="34" rx="2"/>
+<rect class="read" x="276" y="142" width="120" height="3" rx="1.5"/>
+<rect class="chunk" x="402" y="92" width="120" height="44" rx="4"/>
+<rect class="c1" x="407" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="419" y="97" width="10" height="34" rx="2"/>
+<rect class="c2" x="431" y="97" width="50" height="34" rx="2"/>
+<rect class="c1" x="483" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="495" y="97" width="10" height="34" rx="2"/>
+<rect class="c1" x="507" y="97" width="10" height="34" rx="2"/>
+<rect class="read" x="402" y="142" width="120" height="3" rx="1.5"/>
+<rect class="chunk" x="528" y="92" width="120" height="44" rx="4"/>
+<rect class="c1" x="533" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="545" y="97" width="10" height="34" rx="2"/>
+<rect class="c2" x="557" y="97" width="50" height="34" rx="2"/>
+<rect class="c1" x="609" y="97" width="10" height="34" rx="2"/>
+<rect class="c3" x="621" y="97" width="10" height="34" rx="2"/>
+<rect class="c1" x="633" y="97" width="10" height="34" rx="2"/>
+<rect class="read" x="528" y="142" width="120" height="3" rx="1.5"/>
+<text class="s t2" x="24" y="164">In this example, a reader of /imu must fetch and decompress all five chunks: the whole file.</text>
+<text class="h t1" x="24" y="226">After: one topic per chunk, small topics side by side</text>
+<rect class="chunk" x="24" y="250" width="60" height="44" rx="4"/>
+<rect class="c2" x="29" y="255" width="50" height="34" rx="2"/>
+<rect class="chunk" x="90" y="250" width="60" height="44" rx="4"/>
+<rect class="c2" x="95" y="255" width="50" height="34" rx="2"/>
+<rect class="chunk" x="156" y="250" width="60" height="44" rx="4"/>
+<rect class="c2" x="161" y="255" width="50" height="34" rx="2"/>
+<rect class="chunk" x="222" y="250" width="60" height="44" rx="4"/>
+<rect class="c2" x="227" y="255" width="50" height="34" rx="2"/>
+<rect class="chunk" x="288" y="250" width="60" height="44" rx="4"/>
+<rect class="c2" x="293" y="255" width="50" height="34" rx="2"/>
+<rect class="chunk" x="354" y="250" width="188" height="44" rx="4"/>
+<rect class="c1" x="359" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="371" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="383" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="395" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="407" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="419" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="431" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="443" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="455" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="467" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="479" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="491" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="503" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="515" y="255" width="10" height="34" rx="2"/>
+<rect class="c1" x="527" y="255" width="10" height="34" rx="2"/>
+<rect class="read" x="354" y="300" width="188" height="3" rx="1.5"/>
+<rect class="chunk" x="548" y="250" width="128" height="44" rx="4"/>
+<rect class="c3" x="553" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="565" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="577" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="589" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="601" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="613" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="625" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="637" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="649" y="255" width="10" height="34" rx="2"/>
+<rect class="c3" x="661" y="255" width="10" height="34" rx="2"/>
+<path class="line" fill="none" stroke-width="1.5" d="M24 310v6H348v-6"/>
+<text class="s t2" x="186.0" y="332" text-anchor="middle">each large message alone in its chunk</text>
+<path class="line" fill="none" stroke-width="1.5" d="M354 310v6H676v-6"/>
+<text class="s t2" x="515.0" y="332" text-anchor="middle">a run: the chunks of the small topics are neighbours</text>
+<text class="s t2" x="24" y="358">The same reader fetches only the chunks of /imu (here, one); the chunk index says where they are.</text>
+<text class="s t2" x="24" y="376">In a long recording the pattern repeats: a run for about every 8 MiB of small messages.</text>
+<rect class="read" x="24" y="388" width="26" height="3" rx="1.5"/><text class="s t2" x="58" y="394">= what a reader of /imu must read.</text>
+<text class="s t2" x="24" y="414">No message is changed or lost; only the grouping and the order in the file change.</text>
+</svg>
